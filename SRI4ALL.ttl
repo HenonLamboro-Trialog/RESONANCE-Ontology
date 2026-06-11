@@ -8,6 +8,7 @@
 @prefix vann: <http://purl.org/vocab/vann#> .
 @prefix s4ener: <https://saref.etsi.org/saref4ener/> .
 @prefix saref: <https://saref.etsi.org/core/> .
+@prefix saref4bldg: <https://saref.etsi.org/saref4bldg/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix sri4all: <https://w3id.org/resonance/SRI4ALL#> .
@@ -79,6 +80,12 @@ sri4all:Current a owl:Class ;
 sri4all:Voltage a owl:Class ;
     rdfs:comment "An electric voltage measurement."@en ;
     rdfs:label "Voltage"@en .
+
+sri4all:Frequency a owl:Class ;
+    rdfs:comment "An electric frequency measurement."@en ;
+    rdfs:seeAlso <http://qudt.org/vocab/quantitykind/Frequency> ;
+    rdfs:seeAlso saref4bldg:nominalFrequency ;
+    rdfs:label "Frequency"@en .
 
 sri4all:PowerProperty a owl:Class ;
     rdfs:comment "The form of electrical power (active, reactive or apparent)."@en ;
@@ -205,6 +212,7 @@ unit:Ampere a qudt:Unit .
 unit:KiloV a qudt:Unit .
 unit:DEG_C a qudt:Unit .
 unit:DEG_F a qudt:Unit .
+unit:Hertz a qudt:Unit .
 
 s4ener:ElectricPower3PhaseSymmetric a s4ener:CommodityQuantity ; rdfs:label "Electric Power 3 Phase Symmetric"@en .
 s4ener:ElectricPowerL1 a s4ener:CommodityQuantity ; rdfs:label "Electric Power L1"@en .

@@ -1,0 +1,85 @@
+@prefix : <https://w3id.org/resonance/SRI4Storage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms#> .
+@prefix vann: <http://purl.org/vocab/vann#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix sri4all: <https://w3id.org/resonance/SRI4ALL#> .
+@prefix sri4storage: <https://w3id.org/resonance/SRI4Storage#> .
+@base <https://w3id.org/resonance/SRI4Storage#> .
+
+# DRAFT — new module for electrical energy storage (batteries). Reuses the
+# SRI4ALL measurement pattern (sri4all:value / sri4all:timeStamp /
+# sri4all:hasUnitOfMeasurment) and SRI4ALL measurement classes (PowerMeasurement,
+# EnergyMeasurement, Voltage, Current, TemperatureMeasurement) for a battery's
+# power/energy/voltage/current/temperature; adds only storage-specific concepts
+# (state of charge / health / capacity). See ONTOLOGY-DEVELOPMENT-LOG.md.
+# Pending: a matching SRI4Storage diagram.
+
+<https://w3id.org/resonance/SRI4Storage#> rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/resonance/SRI4Storage-1.0#> ;
+    dcterms:created "2026-06-11"^^xsd:date ;
+    dcterms:modified "2026-06-11"^^xsd:date ;
+    dcterms:title "Semantic Resource Interface For Storage Ontology"@en ;
+    dcterms:description "Concepts for electrical energy storage (batteries), reusing SRI4ALL for cross-cutting measurements."@en ;
+    vann:preferredNamespacePrefix "sri4storage" ;
+    vann:preferredNamespaceUri <https://w3id.org/resonance/SRI4Storage> ;
+    rdfs:label "sri4storage Ontology"@en ;
+    owl:versionInfo "v1.0" .
+
+#################################################################
+#    Classes
+#################################################################
+
+sri4storage:Battery a owl:Class ;
+    rdfs:subClassOf sri4all:Resource ;
+    rdfs:comment "An electrical energy storage device (battery / battery energy storage system)."@en ;
+    rdfs:seeAlso <https://w3id.org/seas/Battery> ;
+    rdfs:label "Battery"@en .
+
+sri4storage:StateOfCharge a owl:Class ;
+    rdfs:comment "The available charge of a battery as a fraction of its capacity, in percent."@en ;
+    rdfs:label "State Of Charge"@en .
+
+sri4storage:StateOfHealth a owl:Class ;
+    rdfs:comment "The current capacity of a battery relative to its rated capacity, in percent."@en ;
+    rdfs:label "State Of Health"@en .
+
+sri4storage:Capacity a owl:Class ;
+    rdfs:comment "The energy or charge a battery can store (e.g. Wh or Ah)."@en ;
+    rdfs:label "Capacity"@en .
+
+#################################################################
+#    Object properties (battery -> storage-specific measurement)
+#################################################################
+
+sri4storage:hasStateOfCharge a owl:ObjectProperty ;
+    rdfs:domain sri4storage:Battery ;
+    rdfs:range sri4storage:StateOfCharge ;
+    rdfs:label "has state of charge"@en .
+
+sri4storage:hasStateOfHealth a owl:ObjectProperty ;
+    rdfs:domain sri4storage:Battery ;
+    rdfs:range sri4storage:StateOfHealth ;
+    rdfs:label "has state of health"@en .
+
+sri4storage:hasCapacity a owl:ObjectProperty ;
+    rdfs:domain sri4storage:Battery ;
+    rdfs:range sri4storage:Capacity ;
+    rdfs:label "has capacity"@en .
+
+# Battery power / energy / voltage / current / temperature reuse the SRI4ALL
+# classes and relations (sri4all:hasPowerMeasurement, hasEnergyMeasurement,
+# hasMeasurement, hasTemperatureMeasurement); no new terms needed for those.
+
+#################################################################
+#    Individuals (units)
+#################################################################
+
+unit:PERCENT a qudt:Unit .
+unit:A-HR a qudt:Unit .
+unit:W-HR a qudt:Unit .
